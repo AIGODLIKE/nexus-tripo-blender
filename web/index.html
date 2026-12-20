@@ -1,0 +1,120 @@
+<!doctype html>
+<!--
+  SPDX-FileCopyrightText: 2026 ACGGIT
+  SPDX-FileCopyrightText: 2026 sunkanwei
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nexus Tripo</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="icons.js"></script>
+    <script defer src="choices.js"></script>
+    <script defer src="model-settings.js"></script>
+    <script defer src="image-settings.js"></script>
+    <script defer src="host.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div
+      id="dock"
+      role="group"
+      aria-label="工作台控制"
+      data-nexus-window
+      data-nexus-hit="rounded"
+    >
+      <button
+        id="toggle-left"
+        class="tool toggle"
+        title="收起创作区"
+        aria-label="收起创作区"
+        aria-controls="left"
+        aria-expanded="true"
+      ></button>
+      <button id="connect" title="配置 Tripo API">
+        <i class="lamp"></i><span>连接 API</span>
+      </button>
+      <button
+        id="toggle-right"
+        class="tool toggle"
+        title="收起资产区"
+        aria-label="收起资产区"
+        aria-controls="right"
+        aria-expanded="true"
+      ></button>
+    </div>
+    <aside id="left" class="panel" data-nexus-window data-nexus-hit="rounded">
+      <nav id="rail" aria-label="创作工具"></nav>
+      <section class="editor">
+        <h1 data-nexus-drag>
+          <span id="title-icon"></span><span id="editor-title">生成模型</span>
+        </h1>
+        <div id="form-scroll">
+          <div id="family" class="segmented" hidden></div>
+          <div id="composer">
+            <div id="modes" class="modes"></div>
+            <div id="image-prompt"></div>
+            <div id="source"></div>
+          </div>
+          <div id="settings"></div>
+        </div>
+        <footer>
+          <div id="notice" role="status"></div>
+          <div id="image-cost" hidden></div>
+          <button id="submit" class="primary" disabled>生成</button>
+        </footer>
+      </section>
+      <div
+        id="choices"
+        popover="manual"
+        role="listbox"
+        data-nexus-window
+        data-nexus-hit="rounded"
+      ></div>
+    </aside>
+    <section
+      id="inspector"
+      tabindex="-1"
+      role="dialog"
+      aria-label="设置"
+      hidden
+      data-nexus-window
+      data-nexus-hit="rounded"
+    ></section>
+    <aside id="right" class="panel" data-nexus-window data-nexus-hit="rounded">
+      <div class="tabs">
+        <button id="assets-tab" class="active">资产</button
+        ><button id="props-tab">属性</button>
+      </div>
+      <div id="asset-view">
+        <div class="tools">
+          <button
+            id="all"
+            class="tool active"
+            title="全部资产"
+            aria-label="全部资产"
+          ></button
+          ><button
+            id="star"
+            class="tool"
+            title="收藏"
+            aria-label="收藏"
+          ></button
+          ><button
+            id="archive"
+            class="tool"
+            title="已归档"
+            aria-label="已归档"
+          ></button>
+          <div class="spacer"></div>
+          <button id="manage">管理</button>
+        </div>
+        <div id="drag-notice" role="status"></div>
+        <div id="cards"></div>
+      </div>
+      <div id="properties" hidden></div>
+    </aside>
+  </body>
+</html>

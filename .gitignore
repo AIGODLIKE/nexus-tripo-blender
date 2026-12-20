@@ -1,0 +1,10 @@
+# Local tool caches, build outputs and secrets
+.DS_Store
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.venv/
+*.zip
+.env
+.env.*
+!.env.example
